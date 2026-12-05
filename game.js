@@ -188,3 +188,53 @@ function renderLevelList() {
   });
 }
 
+function revealAroundPlayer() {
+  for (let y = Math.max(0, player.y - 2); y <= Math.min(map.rows - 1, player.y + 2); y += 1) {
+    for (let x = Math.max(0, player.x - 2); x <= Math.min(map.cols - 1, player.x + 2); x += 1) {
+      if (Math.abs(x - player.x) + Math.abs(y - player.y) > 3) continue;
+      const cell = map.cells[y][x];
+      if (!cell.seen) {
+        cell.seen = true;
+        if (cell.type !== 'wall' && cell.type !== 'rock' && cell.type !== 'water') {
+          discoveredCount += 1;
+          score += 10;
+        }
+      }
+    }
+  }
+}
+
+function updateHud() {
+  const percent = totalWalkable === 0 ? 0 : Math.min(100, Math.floor(discoveredCount / totalWalkable * 100));
+  ui.progressValue.textContent = `${percent}%`;
+  ui.progressFill.style.width = `${percent}%`;
+  ui.progressCaption.textContent = percent === 100 ? 'Every reachable place is on your map.' : `${discoveredCount.toLocaleString()} of ${totalWalkable.toLocaleString()} places charted`;
+  const requiredFragments = levelData[currentLevel].fragments;
+  ui.fragmentValue.textContent = `${collected} / ${requiredFragments}`;
+  ui.scoreValue.textContent = String(score).padStart(5, '0');
+  ui.livesValue.textContent = levelData[currentLevel].lives === 0 ? '∞' : String(lives);
+  ui.timeValue.textContent = levelData[currentLevel].seconds === 0 ? '—' : formatTime(timeLeft);
+  ui.fragmentSlots.textContent = '';
+  if (requiredFragments === 0) {
+    const note = document.createElement('span');
+    note.className = 'empty-fragments';
+    note.textContent = 'No fragments needed here';
+    ui.fragmentSlots.append(note);
+    ui.fragmentHint.textContent = 'Keep exploring to fill in the unknown.';
+  } else {
+    for (let i = 0; i < requiredFragments; i += 1) {
+      const chip = document.createElement('span');
+      chip.className = `fragment-chip${i < collected ? ' found' : ''}`;
+      chip.textContent = i < collected ? '✦' : '◇';
+      chip.setAttribute('aria-label', i < collected ? `Fragment ${i + 1} collected` : `Fragment ${i + 1} not collected`);
+      ui.fragmentSlots.append(chip);
+    }
+    ui.fragmentHint.textContent = collected === requiredFragments ? 'All fragments recovered. The map is yours.' : 'Find glowing fragments scattered across the land.';
+  }
+}
+
+function formatTime(seconds) {
+  const value = Math.max(0, Math.ceil(seconds));
+  return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
+}
+
