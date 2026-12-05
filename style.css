@@ -88,3 +88,43 @@ canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; 
 .fragments-panel { padding: 13px 0 12px; border-bottom: 1px solid var(--line); }
 .section-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font: 9px 'DM Mono', monospace; letter-spacing: .11em; }
 .tiny-rule { height: 1px; flex: 1; background: var(--line); }
+.fragment-slots { display: flex; gap: 7px; min-height: 27px; align-items: center; margin-top: 8px; }
+.fragment-chip { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid rgba(211,184,110,.45); border-radius: 4px; color: var(--accent); font-size: 12px; background: rgba(211,184,110,.08); }
+.fragment-chip.found { color: #17241a; background: var(--accent); }
+.empty-fragments { color: var(--faint); font-size: 10px; }
+.small-note { margin: 5px 0 0; color: var(--faint); font-size: 9px; line-height: 1.5; }
+.levels-panel { padding: 13px 0 12px; }
+.level-list { display: grid; gap: 4px; margin-top: 8px; }
+.level-choice { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--muted); text-align: left; cursor: pointer; }
+.level-choice:hover:not(:disabled), .level-choice.active { border-color: rgba(211,184,110,.22); background: rgba(211,184,110,.07); color: var(--ink); }
+.level-choice:disabled { opacity: .43; cursor: not-allowed; }
+.level-choice .choice-number { width: 19px; color: var(--faint); font: 10px 'DM Mono', monospace; }
+.level-choice.active .choice-number { color: var(--accent); }
+.choice-title { flex: 1; font-size: 10px; }
+.choice-state { color: var(--green); font-size: 10px; }
+.journal-restart { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 31px; margin-top: auto; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--muted); font-size: 10px; cursor: pointer; }
+.journal-restart:hover { color: var(--accent); border-color: rgba(211,184,110,.4); }
+.bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 55px; color: var(--muted); }
+.controls-hint { display: flex; align-items: center; gap: 7px; font-size: 9px; }
+kbd { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 4px; border: 1px solid rgba(209,224,201,.16); border-radius: 3px; background: rgba(28,48,39,.75); color: #bac6b9; font: 9px 'DM Mono', monospace; }
+.key-group { display: flex; gap: 3px; }
+.hint-divider { width: 1px; height: 15px; margin: 0 4px; background: var(--line); }
+.footer-note { color: var(--faint); font: 8px 'DM Mono', monospace; letter-spacing: .12em; white-space: nowrap; }
+.footer-note span { margin-left: 4px; color: var(--accent); }
+
+.overlay { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 20px; background: rgba(8,17,12,.64); backdrop-filter: blur(3px); transition: opacity .25s ease; }
+.overlay.hidden { opacity: 0; pointer-events: none; }
+.overlay-card { width: min(390px, 100%); padding: 27px 30px 25px; border: 1px solid rgba(211,184,110,.28); border-radius: 8px; background: linear-gradient(145deg, rgba(27,46,36,.97), rgba(17,32,24,.98)); text-align: center; box-shadow: 0 18px 70px rgba(0,0,0,.35); }
+.overlay-icon { display: block; margin-bottom: 10px; color: var(--accent); font-size: 26px; }
+.overlay-card .eyebrow { color: var(--accent); font-size: 9px; }
+.overlay-card h2 { margin: 7px 0 8px; font: 600 25px/1.2 'Playfair Display', Georgia, serif; }
+.overlay-card > p:not(.eyebrow) { margin: 0; color: #aab8a9; font-size: 11px; line-height: 1.7; }
+.overlay-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 19px; }
+.primary-button, .secondary-button { min-height: 38px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #182319; font-size: 11px; font-weight: 700; cursor: pointer; }
+.primary-button:hover { background: #e3cb83; }
+.primary-button span { margin-left: 10px; }
+.secondary-button { border-color: var(--line); background: transparent; color: var(--muted); }
+.secondary-button:hover { border-color: var(--accent); color: var(--accent); }
+.toast { position: absolute; z-index: 2; left: 50%; bottom: 20px; padding: 8px 13px; border: 1px solid rgba(211,184,110,.34); border-radius: 4px; background: rgba(18,34,25,.94); color: var(--accent); font-size: 11px; opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: all .2s ease; white-space: nowrap; }
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
