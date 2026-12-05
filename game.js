@@ -355,3 +355,74 @@ function showGrandVictory() {
   });
 }
 
+function showEndOverlay(kind) {
+  if (gameState === 'out' || gameState === 'timeout') return;
+  gameState = kind === 'out' ? 'out' : 'timeout';
+  const outOfTime = kind === 'timeout';
+  showOverlay({
+    icon: outOfTime ? '◷' : '♡',
+    eyebrow: outOfTime ? 'TIME HAS RUN OUT' : 'EXPEDITION ENDED',
+    title: outOfTime ? 'The trail went cold.' : 'The shadows closed in.',
+    text: outOfTime ? 'The map is still waiting. Take a breath and try this expedition again.' : 'You used your last life. Every step you took is still part of the journey.',
+    primary: 'Try again',
+    secondary: 'Return to the forest',
+    onPrimary: () => startLevel(currentLevel),
+    onSecondary: () => startLevel(0)
+  });
+}
+
+function showOverlay(options) {
+  ui.overlayIcon.textContent = options.icon;
+  ui.overlayEyebrow.textContent = options.eyebrow;
+  ui.overlayTitle.textContent = options.title;
+  ui.overlayText.textContent = options.text;
+  ui.overlayActions.textContent = '';
+  const primary = document.createElement('button');
+  primary.type = 'button';
+  primary.className = 'primary-button';
+  primary.innerHTML = `${escapeText(options.primary)} <span>→</span>`;
+  primary.addEventListener('click', options.onPrimary);
+  ui.overlayActions.append(primary);
+  if (options.secondary) {
+    const secondary = document.createElement('button');
+    secondary.type = 'button';
+    secondary.className = 'secondary-button';
+    secondary.textContent = options.secondary;
+    secondary.addEventListener('click', options.onSecondary);
+    ui.overlayActions.append(secondary);
+  }
+  ui.overlay.classList.remove('hidden');
+}
+
+function escapeText(value) {
+  const element = document.createElement('span');
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+function togglePause() {
+  if (gameState === 'playing') {
+    gameState = 'paused';
+    showOverlay({
+      icon: 'Ⅱ',
+      eyebrow: 'A MOMENT TO REST',
+      title: 'Expedition paused.',
+      text: 'Your map and progress are safe. Pick up where you left off when you are ready.',
+      primary: 'Resume exploring',
+      secondary: 'Restart expedition',
+      onPrimary: resumeGame,
+      onSecondary: () => startLevel(currentLevel)
+    });
+  } else if (gameState === 'paused') {
+    resumeGame();
+  }
+}
+
+function resumeGame() {
+  if (gameState !== 'paused') return;
+  gameState = 'playing';
+  lastTick = performance.now();
+  ui.overlay.classList.add('hidden');
+  animationFrame = requestAnimationFrame(gameLoop);
+}
+
