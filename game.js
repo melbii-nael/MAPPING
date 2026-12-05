@@ -576,3 +576,73 @@ function drawGame(now = 0) {
   drawPlayer(offsetX, offsetY, now, palette);
 }
 
+function drawTerrainDetail(px, py, x, y, variation, palette) {
+  const theme = levelData[currentLevel].theme;
+  const rnd = hash(x + 40, y + 20, currentLevel + 1);
+  if (theme === 'forest' || theme === 'frontier') {
+    if (rnd > .76) {
+      ctx.fillStyle = theme === 'forest' ? 'rgba(32,59,37,.58)' : 'rgba(93,64,43,.52)';
+      ctx.beginPath();
+      ctx.arc(px + TILE * (.2 + rnd * .4), py + TILE * (.28 + variation * .35), 3 + rnd * 4, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (rnd < .1) {
+      ctx.fillStyle = 'rgba(224,211,148,.58)';
+      ctx.fillRect(px + 13, py + 12, 3, 3);
+    }
+  } else if (theme === 'valley' && rnd > .77) {
+    ctx.fillStyle = 'rgba(214,192,128,.34)';
+    ctx.beginPath();
+    ctx.arc(px + 15, py + 21, 2, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (theme === 'caves' && rnd > .68) {
+    ctx.fillStyle = 'rgba(180,164,203,.35)';
+    ctx.fillRect(px + 10, py + 10, 2, 8);
+    ctx.fillRect(px + 21, py + 18, 2, 5);
+  } else if (theme === 'frozen' && rnd > .65) {
+    ctx.strokeStyle = 'rgba(230,246,241,.3)';
+    ctx.beginPath();
+    ctx.moveTo(px + 9, py + 13);
+    ctx.lineTo(px + 16, py + 18);
+    ctx.lineTo(px + 23, py + 10);
+    ctx.stroke();
+  }
+}
+
+function drawRock(px, py, palette) {
+  ctx.fillStyle = palette.obstacle;
+  ctx.beginPath();
+  ctx.moveTo(px + 7, py + 29);
+  ctx.lineTo(px + 10, py + 15);
+  ctx.lineTo(px + 19, py + 8);
+  ctx.lineTo(px + 29, py + 14);
+  ctx.lineTo(px + 34, py + 29);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.11)';
+  ctx.beginPath();
+  ctx.moveTo(px + 11, py + 17);
+  ctx.lineTo(px + 19, py + 10);
+  ctx.lineTo(px + 21, py + 18);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawObstacle(x, y, palette) {
+  const theme = levelData[currentLevel].theme;
+  const cx = x + TILE / 2;
+  const cy = y + TILE / 2;
+  ctx.save();
+  ctx.shadowColor = theme === 'caves' ? '#c1a8e8' : theme === 'frozen' ? '#d9f6fc' : '#f1c97b';
+  ctx.shadowBlur = 11;
+  ctx.fillStyle = theme === 'caves' ? '#c9b8e4' : theme === 'frozen' ? '#d9eff0' : '#f0d184';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(20,25,20,.75)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
