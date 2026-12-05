@@ -484,3 +484,95 @@ function gameLoop(now) {
   if (gameState === 'playing') animationFrame = requestAnimationFrame(gameLoop);
 }
 
+function drawGame(now = 0) {
+  const palette = palettes[levelData[currentLevel].theme];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#111a14';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const mapWidth = map.cols * TILE;
+  const mapHeight = map.rows * TILE;
+  const offsetX = Math.floor((canvas.width - mapWidth) / 2);
+  const offsetY = Math.floor((canvas.height - mapHeight) / 2);
+
+  for (let y = 0; y < map.rows; y += 1) {
+    for (let x = 0; x < map.cols; x += 1) {
+      const cell = map.cells[y][x];
+      const px = offsetX + x * TILE;
+      const py = offsetY + y * TILE;
+      if (!cell.seen) {
+        ctx.fillStyle = palette.fog;
+        ctx.fillRect(px, py, TILE, TILE);
+        if (hash(x, y, 80) > .72) {
+          ctx.fillStyle = 'rgba(177,190,166,.055)';
+          ctx.fillRect(px + TILE * .23, py + TILE * .28, 2, 2);
+        }
+        continue;
+      }
+      if (cell.type === 'wall') {
+        ctx.fillStyle = palette.obstacle;
+        ctx.fillRect(px, py, TILE, TILE);
+        ctx.fillStyle = 'rgba(5,12,8,.28)';
+        ctx.fillRect(px, py + TILE - 5, TILE, 5);
+        continue;
+      }
+      if (cell.type === 'water') {
+        ctx.fillStyle = palette.water;
+        ctx.fillRect(px, py, TILE, TILE);
+        ctx.strokeStyle = 'rgba(207,227,207,.2)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px + 7, py + 13 + Math.sin(now / 400 + x) * 2);
+        ctx.quadraticCurveTo(px + 18, py + 9 + Math.cos(now / 500 + y) * 2, px + 31, py + 14);
+        ctx.stroke();
+        continue;
+      }
+      const variation = hash(x, y, currentLevel + 30);
+      ctx.fillStyle = variation > .75 ? palette.light : variation < .18 ? palette.dark : palette.ground;
+      ctx.fillRect(px, py, TILE, TILE);
+      ctx.strokeStyle = 'rgba(16,25,17,.12)';
+      ctx.strokeRect(px + .5, py + .5, TILE - 1, TILE - 1);
+      drawTerrainDetail(px, py, x, y, variation, palette);
+      if (cell.slick) {
+        ctx.fillStyle = 'rgba(210,240,245,.17)';
+        ctx.fillRect(px + 3, py + 3, TILE - 6, TILE - 6);
+        ctx.strokeStyle = 'rgba(235,250,250,.34)';
+        ctx.beginPath();
+        ctx.moveTo(px + 8, py + 14);
+        ctx.lineTo(px + 18, py + 19);
+        ctx.lineTo(px + 29, py + 12);
+        ctx.stroke();
+      }
+      if (cell.type === 'rock') drawRock(px, py, palette);
+    }
+  }
+
+  map.obstacles.forEach(obstacle => {
+    const position = getObstaclePosition(obstacle, now / 1000);
+    const x = offsetX + position.x * TILE;
+    const y = offsetY + position.y * TILE;
+    const cell = map.cells[obstacle.y][obstacle.x];
+    if (!cell.seen && !(Math.abs(position.x - player.x) < 3 && Math.abs(position.y - player.y) < 3)) return;
+    drawObstacle(x, y, palette);
+  });
+
+  map.fragments.forEach(fragment => {
+    if (fragment.found || !map.cells[fragment.y][fragment.x].seen) return;
+    const px = offsetX + fragment.x * TILE + TILE / 2;
+    const py = offsetY + fragment.y * TILE + TILE / 2;
+    const bob = Math.sin(now / 230 + fragment.x) * 2;
+    ctx.save();
+    ctx.translate(px, py + bob);
+    ctx.rotate(Math.PI / 4);
+    ctx.shadowColor = palette.accent;
+    ctx.shadowBlur = 17;
+    ctx.fillStyle = palette.accent;
+    ctx.fillRect(-7, -7, 14, 14);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255,255,255,.62)';
+    ctx.fillRect(-3, -3, 5, 5);
+    ctx.restore();
+  });
+
+  drawPlayer(offsetX, offsetY, now, palette);
+}
+
