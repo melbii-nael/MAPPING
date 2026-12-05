@@ -88,3 +88,33 @@
           <div class="stat-card"><span class="stat-icon">◈</span><span class="stat-name">FRAGMENTS</span><strong id="fragmentValue">0 / 0</strong></div>
           <div class="stat-card"><span class="stat-icon">✧</span><span class="stat-name">SCORE</span><strong id="scoreValue">00000</strong></div>
           <div class="stat-card"><span class="stat-icon">♥</span><span class="stat-name">LIVES</span><strong id="livesValue">∞</strong></div>
+          <div class="stat-card"><span class="stat-icon">◷</span><span class="stat-name">TIME</span><strong id="timeValue">—</strong></div>
+        </div>
+
+        <div class="fragments-panel">
+          <div class="section-label"><span>MAP FRAGMENTS</span><span class="tiny-rule"></span></div>
+          <div class="fragment-slots" id="fragmentSlots"><span class="empty-fragments">No fragments needed here</span></div>
+          <p class="small-note" id="fragmentHint">Keep exploring to fill in the unknown.</p>
+        </div>
+
+        <div class="levels-panel">
+          <div class="section-label"><span>EXPEDITIONS</span><span class="tiny-rule"></span></div>
+          <div class="level-list" id="levelList" aria-label="Select an unlocked expedition"></div>
+        </div>
+
+        <button class="journal-restart" id="journalRestart" type="button">↻ <span>Restart this expedition</span></button>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="controls-hint">
+        <span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+        <span>or</span><span class="key-group"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+        <span>to explore</span><span class="hint-divider"></span><kbd>SPACE</kbd><span>interact</span><span class="hint-divider"></span><kbd>P</kbd><span>pause</span>
+      </div>
+      <span class="footer-note">GO SLOW. LOOK CLOSE. <span>✦</span></span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
