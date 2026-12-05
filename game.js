@@ -646,3 +646,47 @@ function drawObstacle(x, y, palette) {
   ctx.restore();
 }
 
+function drawPlayer(offsetX, offsetY, now, palette) {
+  const cx = offsetX + player.x * TILE + TILE / 2;
+  const cy = offsetY + player.y * TILE + TILE / 2 + Math.sin(now / 160) * 1.2;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.5)';
+  ctx.shadowBlur = 7;
+  ctx.shadowOffsetY = 3;
+  ctx.fillStyle = '#e8d9ad';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.shadowOffsetY = 0;
+  ctx.fillStyle = '#536b4b';
+  ctx.beginPath();
+  ctx.arc(cx, cy - 1, 7, Math.PI, Math.PI * 2);
+  ctx.lineTo(cx + 7, cy + 1);
+  ctx.lineTo(cx - 7, cy + 1);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#24372c';
+  ctx.beginPath();
+  ctx.arc(cx + 2, cy, 1.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = palette.accent;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function interact() {
+  if (gameState !== 'playing') return;
+  const nearby = map.fragments.find(item => !item.found && Math.abs(item.x - player.x) + Math.abs(item.y - player.y) <= 1);
+  if (nearby) {
+    collectFragment(nearby);
+    updateHud();
+    if (discoveredCount >= totalWalkable && collected >= levelData[currentLevel].fragments) finishLevel();
+  } else {
+    showToast('Nothing nearby to interact with.');
+  }
+}
+
