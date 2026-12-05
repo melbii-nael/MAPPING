@@ -308,3 +308,50 @@ function getObstaclePosition(obstacle, seconds) {
     ? { x: obstacle.x + wave, y: obstacle.y }
     : { x: obstacle.x, y: obstacle.y + wave };
 }
+
+function finishLevel() {
+  if (gameState !== 'playing') return;
+  gameState = 'complete';
+  const stars = calculateStars();
+  const timeBonus = levelData[currentLevel].seconds ? Math.floor(timeLeft) * 2 : 0;
+  score += timeBonus;
+  completedLevels.add(currentLevel);
+  unlockedLevel = Math.max(unlockedLevel, Math.min(levelData.length - 1, currentLevel + 1));
+  updateHud();
+  renderLevelList();
+  const finalLevel = currentLevel === levelData.length - 1;
+  showOverlay({
+    icon: finalLevel ? '✧' : '✦',
+    eyebrow: finalLevel ? 'THE ATLAS IS COMPLETE' : 'EXPEDITION COMPLETE',
+    title: finalLevel ? 'A world, fully known.' : 'You found your way.',
+    text: `${levelData[currentLevel].name} is fully charted. ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}  ·  ${timeBonus ? `+${timeBonus} time bonus points.` : 'A perfect first map.'}`,
+    primary: finalLevel ? 'Celebrate your victory' : 'Continue to next expedition',
+    secondary: 'Explore this map again',
+    onPrimary: finalLevel ? showGrandVictory : () => startLevel(currentLevel + 1),
+    onSecondary: () => startLevel(currentLevel)
+  });
+  if (soundEnabled) playTone(740, .25, 'sine', .04);
+}
+
+function calculateStars() {
+  const data = levelData[currentLevel];
+  if (!data.seconds) return 3;
+  const timeRatio = timeLeft / data.seconds;
+  if (timeRatio > .5 && lives >= Math.max(1, data.lives - 1)) return 3;
+  if (timeRatio > .2 && lives >= 1) return 2;
+  return 1;
+}
+
+function showGrandVictory() {
+  showOverlay({
+    icon: '✧',
+    eyebrow: 'G0636 · CARTOGRAPHER EXTRAORDINAIRE',
+    title: 'The unknown is yours.',
+    text: `All five expeditions are complete. You charted the world and earned ${String(score).padStart(5, '0')} points. This is only the beginning of every great adventure.`,
+    primary: 'Explore the final frontier again',
+    secondary: 'Return to the forest',
+    onPrimary: () => startLevel(4),
+    onSecondary: () => startLevel(0)
+  });
+}
+
