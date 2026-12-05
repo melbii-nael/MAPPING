@@ -125,3 +125,38 @@ function createMap(index) {
   return { cells, fragments, obstacles, cols: data.cols, rows: data.rows, start: { x: 2, y: 2 } };
 }
 
+function startLevel(index) {
+  currentLevel = index;
+  const data = levelData[index];
+  map = createMap(index);
+  player = { ...map.start };
+  collected = 0;
+  lives = data.lives;
+  timeLeft = data.seconds;
+  lastTick = performance.now();
+  lastMoveAt = 0;
+  discoveredCount = 0;
+  totalWalkable = 0;
+  for (const row of map.cells) {
+    for (const cell of row) {
+      if (cell.type !== 'wall' && cell.type !== 'rock' && cell.type !== 'water') totalWalkable += 1;
+    }
+  }
+  revealAroundPlayer();
+  gameState = 'playing';
+  ui.overlay.classList.add('hidden');
+  updateHeadings();
+  updateHud();
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  animationFrame = requestAnimationFrame(gameLoop);
+}
+
+function updateHeadings() {
+  const data = levelData[currentLevel];
+  ui.levelIndex.textContent = String(currentLevel + 1).padStart(2, '0');
+  ui.levelName.textContent = data.name;
+  ui.levelDifficulty.textContent = data.difficulty;
+  ui.objectiveText.textContent = data.objective;
+  renderLevelList();
+}
+
