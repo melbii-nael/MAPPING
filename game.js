@@ -61,3 +61,35 @@ let soundEnabled = true;
 const keys = new Set();
 const completedLevels = new Set();
 
+function hash(x, y, seed) {
+  const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
+  return value - Math.floor(value);
+}
+
+function createMap(index) {
+  const data = levelData[index];
+  const seed = index + 7;
+  const cells = [];
+  for (let y = 0; y < data.rows; y += 1) {
+    const row = [];
+    for (let x = 0; x < data.cols; x += 1) {
+      const edge = x === 0 || y === 0 || x === data.cols - 1 || y === data.rows - 1;
+      const cell = { type: edge ? 'wall' : 'ground', seen: false, fragment: false, hazard: false, gate: false, slick: false };
+      if (!edge) {
+        const noise = hash(x, y, seed);
+        const creek = (y === 5 || y === 6) && x > 5 && x < 18 && (index === 1 || index === 4);
+        const caveWall = index === 2 && ((x === 7 && y > 2 && y < 12 && y !== 7) || (x === 16 && y > 2 && y < 12 && y !== 9));
+        if (creek) cell.type = (x === 11 || x === 12) ? 'ground' : 'water';
+        else if (caveWall) cell.type = 'wall';
+        else if (noise > .89 && !(x < 5 && y < 5)) cell.type = 'rock';
+        else if (noise < .035 && !(x < 5 && y < 5)) cell.type = 'water';
+        if (index === 3 && cell.type === 'ground' && (y === 7 || (x > 8 && x < 15 && y === 11))) cell.slick = true;
+      }
+      row.push(cell);
+    }
+    cells.push(row);
+  }
+
+  const safeSpots = [{ x: 2, y: 2 }, { x: 3, y: 2 }, { x: 2, y: 3 }];
+  const fragments = [];
+  const possible = [
