@@ -690,3 +690,33 @@ function interact() {
   }
 }
 
+document.addEventListener('keydown', event => {
+  const key = event.key.toLowerCase();
+  if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
+  if (key === 'p' && !event.repeat) {
+    togglePause();
+    return;
+  }
+  if (key === 'r' && !event.repeat) {
+    startLevel(currentLevel);
+    return;
+  }
+  if (key === ' ' && !event.repeat) {
+    interact();
+    return;
+  }
+  keys.add(key);
+});
+document.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()));
+window.addEventListener('blur', () => keys.clear());
+
+document.getElementById('pauseButton').addEventListener('click', togglePause);
+document.getElementById('restartButton').addEventListener('click', () => startLevel(currentLevel));
+document.getElementById('journalRestart').addEventListener('click', () => startLevel(currentLevel));
+document.getElementById('soundButton').addEventListener('click', event => {
+  soundEnabled = !soundEnabled;
+  event.currentTarget.classList.toggle('is-muted', !soundEnabled);
+  event.currentTarget.setAttribute('aria-label', soundEnabled ? 'Mute sound effects' : 'Enable sound effects');
+  event.currentTarget.textContent = soundEnabled ? '♫' : '♪';
+});
+document.getElementById('overlayPrimary').addEventListener('click', () => startLevel(0));
