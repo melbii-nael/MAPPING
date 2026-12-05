@@ -93,3 +93,35 @@ function createMap(index) {
   const safeSpots = [{ x: 2, y: 2 }, { x: 3, y: 2 }, { x: 2, y: 3 }];
   const fragments = [];
   const possible = [
+    { x: 5, y: 3 }, { x: 19, y: 3 }, { x: 6, y: 11 }, { x: 18, y: 11 }
+  ];
+  for (let i = 0; i < data.fragments; i += 1) {
+    const point = possible[i];
+    fragments.push({ x: point.x, y: point.y, found: false });
+  }
+
+  for (let y = 1; y < data.rows - 1; y += 1) {
+    for (let x = 1; x < data.cols - 1; x += 1) {
+      const cell = cells[y][x];
+      if (safeSpots.some(point => point.x === x && point.y === y)) cell.type = 'ground';
+      if (fragments.some(point => point.x === x && point.y === y)) cell.type = 'ground';
+    }
+  }
+
+  const obstacles = [];
+  let attempts = 0;
+  while (obstacles.length < data.obstacleCount && attempts < data.obstacleCount * 12) {
+    attempts += 1;
+    const x = 3 + Math.floor(hash(attempts, index + 1, seed * 3) * (data.cols - 6));
+    const y = 2 + Math.floor(hash(index + 11, attempts, seed * 5) * (data.rows - 4));
+    const cell = cells[y][x];
+    if (cell.type !== 'ground' || safeSpots.some(point => point.x === x && point.y === y) ||
+      fragments.some(point => point.x === x && point.y === y) ||
+      Math.abs(x - 2) + Math.abs(y - 2) < 4) continue;
+    cell.hazard = true;
+    obstacles.push({ x, y, phase: hash(x, y, seed) * Math.PI * 2, range: 1 + Math.floor(hash(y, x, seed + 2) * 2), axis: hash(x, y, seed + 4) > .5 ? 'x' : 'y' });
+  }
+
+  return { cells, fragments, obstacles, cols: data.cols, rows: data.rows, start: { x: 2, y: 2 } };
+}
+
