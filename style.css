@@ -128,3 +128,41 @@ kbd { display: inline-grid; place-items: center; min-width: 19px; height: 19px; 
 .toast { position: absolute; z-index: 2; left: 50%; bottom: 20px; padding: 8px 13px; border: 1px solid rgba(211,184,110,.34); border-radius: 4px; background: rgba(18,34,25,.94); color: var(--accent); font-size: 11px; opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: all .2s ease; white-space: nowrap; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
+@media (max-width: 920px) {
+  .game-shell { width: min(100% - 36px, 760px); }
+  .game-layout { grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; }
+  .journal { padding: 14px 12px; }
+  .game-heading { padding: 0 12px; }
+  .legend { gap: 7px; }
+}
+@media (max-width: 700px) {
+  .game-shell { width: calc(100% - 28px); }
+  .intro-row { align-items: start; flex-direction: column; gap: 8px; padding: 24px 0 18px; }
+  .intro-copy { margin: 0; font-size: 11px; }
+  .game-layout { grid-template-columns: 1fr; }
+  .journal { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; min-height: 0; }
+  .journal-title, .progress-block, .stat-grid, .fragments-panel, .levels-panel, .journal-restart { grid-column: 1 / -1; }
+  .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .stat-card { grid-template-columns: 1fr; text-align: center; }
+  .stat-icon { grid-row: auto; }
+  .level-list { grid-template-columns: 1fr 1fr; }
+  .journal-restart { margin-top: 5px; }
+  .bottom-bar { align-items: start; flex-direction: column; padding: 13px 0; }
+  .controls-hint { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .chapter-label { font-size: 8px; }
+  .topbar { min-height: 60px; }
+  .game-heading { height: 58px; }
+  .level-heading { gap: 8px; }
+  .level-heading h2 { font-size: 14px; }
+  .level-heading .eyebrow { font-size: 7px; }
+  .quiet-button span, .pause-button span { display: none; }
+  .map-footer { align-items: start; flex-direction: column; justify-content: center; padding: 7px 9px; }
+  .map-footer p { max-width: 100%; text-align: left; }
+  .legend span { font-size: 8px; }
+  .overlay-card { padding: 21px 17px; }
+  .overlay-card h2 { font-size: 22px; }
+  .controls-hint { gap: 5px; font-size: 8px; }
+  .hint-divider { margin: 0 1px; }
+}
