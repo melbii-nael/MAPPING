@@ -720,3 +720,23 @@ document.getElementById('soundButton').addEventListener('click', event => {
   event.currentTarget.textContent = soundEnabled ? '♫' : '♪';
 });
 document.getElementById('overlayPrimary').addEventListener('click', () => startLevel(0));
+canvas.addEventListener('click', event => {
+  const bounds = canvas.getBoundingClientRect();
+  const localX = (event.clientX - bounds.left) * canvas.width / bounds.width;
+  const localY = (event.clientY - bounds.top) * canvas.height / bounds.height;
+  const mapX = Math.floor((localX - (canvas.width - map.cols * TILE) / 2) / TILE);
+  const mapY = Math.floor((localY - (canvas.height - map.rows * TILE) / 2) / TILE);
+  if (gameState === 'playing' && Math.abs(mapX - player.x) + Math.abs(mapY - player.y) === 1) {
+    movePlayer(Math.sign(mapX - player.x), Math.sign(mapY - player.y));
+  }
+});
+
+map = createMap(0);
+for (const row of map.cells) {
+  for (const cell of row) {
+    if (cell.type !== 'wall' && cell.type !== 'rock' && cell.type !== 'water') totalWalkable += 1;
+  }
+}
+updateHeadings();
+updateHud();
+drawGame();
