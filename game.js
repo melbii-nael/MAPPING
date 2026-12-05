@@ -426,3 +426,29 @@ function resumeGame() {
   animationFrame = requestAnimationFrame(gameLoop);
 }
 
+function showToast(message) {
+  ui.toast.textContent = message;
+  ui.toast.classList.add('visible');
+  window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => ui.toast.classList.remove('visible'), 1800);
+}
+
+function playTone(frequency, duration, type, volume) {
+  try {
+    const audio = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(volume, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration);
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start();
+    oscillator.stop(audio.currentTime + duration);
+    oscillator.onended = () => audio.close();
+  } catch (error) {
+    console.warn('Sound effects are unavailable in this browser.', error);
+  }
+}
+
