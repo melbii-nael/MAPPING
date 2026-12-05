@@ -28,3 +28,33 @@
       <p class="intro-copy">A world only reveals itself to those who wander.<br>Pack light, keep your eyes open, and map it all.</p>
     </section>
 
+    <section class="game-layout" aria-label="Map Completion game">
+      <div class="play-column">
+        <div class="game-heading">
+          <div class="level-heading">
+            <span class="level-index" id="levelIndex">01</span>
+            <div>
+              <p class="eyebrow" id="levelDifficulty">VERY EASY · NO TIME LIMIT</p>
+              <h2 id="levelName">The Lost Forest</h2>
+            </div>
+          </div>
+          <div class="game-actions">
+            <button class="quiet-button" id="restartButton" type="button" title="Restart level (R)">↻ <span>Restart</span></button>
+            <button class="pause-button" id="pauseButton" type="button" title="Pause (P)">Ⅱ <span>Pause</span></button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" width="960" height="600" aria-label="Top-down exploration map. Use the arrow keys or WASD to move."></canvas>
+          <div class="canvas-vignette" aria-hidden="true"></div>
+          <div class="map-stamp" aria-hidden="true"><span>G0636</span><i>FIELD MAP</i></div>
+          <div class="overlay" id="gameOverlay">
+            <div class="overlay-card">
+              <span class="overlay-icon" id="overlayIcon">✦</span>
+              <p class="eyebrow" id="overlayEyebrow">YOUR JOURNEY BEGINS</p>
+              <h2 id="overlayTitle">The world is waiting.</h2>
+              <p id="overlayText">Explore every reachable corner. The fog lifts wherever you travel.</p>
+              <div class="overlay-actions" id="overlayActions">
+                <button class="primary-button" id="overlayPrimary" type="button">Start expedition <span>→</span></button>
+              </div>
+            </div>
