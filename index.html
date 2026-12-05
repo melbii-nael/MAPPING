@@ -58,3 +58,33 @@
                 <button class="primary-button" id="overlayPrimary" type="button">Start expedition <span>→</span></button>
               </div>
             </div>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="map-footer">
+          <div class="legend">
+            <span><i class="legend-swatch discovered"></i> Mapped</span>
+            <span><i class="legend-swatch unknown"></i> Uncharted</span>
+            <span><i class="legend-swatch fragment"></i> Fragment</span>
+          </div>
+          <p id="objectiveText">Wander through the forest to complete your map.</p>
+        </div>
+      </div>
+
+      <aside class="journal">
+        <div class="journal-title">
+          <div><p class="eyebrow">YOUR FIELD NOTES</p><h2>Expedition log</h2></div>
+          <span class="journal-symbol" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-label"><span>MAP CHARTED</span><strong id="progressValue">0%</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p id="progressCaption">A blank canvas. Start exploring.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><span class="stat-icon">◈</span><span class="stat-name">FRAGMENTS</span><strong id="fragmentValue">0 / 0</strong></div>
+          <div class="stat-card"><span class="stat-icon">✧</span><span class="stat-name">SCORE</span><strong id="scoreValue">00000</strong></div>
+          <div class="stat-card"><span class="stat-icon">♥</span><span class="stat-name">LIVES</span><strong id="livesValue">∞</strong></div>
