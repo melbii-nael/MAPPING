@@ -452,3 +452,35 @@ function playTone(frequency, duration, type, volume) {
   }
 }
 
+function gameLoop(now) {
+  if (gameState !== 'playing') return;
+  const elapsed = Math.min(.1, (now - lastTick) / 1000);
+  lastTick = now;
+  if (levelData[currentLevel].seconds > 0) {
+    timeLeft -= elapsed;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateHud();
+      showEndOverlay('timeout');
+      drawGame(now);
+      return;
+    }
+    if (Math.floor(timeLeft) !== Math.floor(timeLeft + elapsed)) updateHud();
+  }
+  const moveDelay = keys.has('shift') ? 85 : 130;
+  if (now - lastMoveAt > moveDelay) {
+    let dx = 0;
+    let dy = 0;
+    if (keys.has('arrowup') || keys.has('w')) dy = -1;
+    else if (keys.has('arrowdown') || keys.has('s')) dy = 1;
+    else if (keys.has('arrowleft') || keys.has('a')) dx = -1;
+    else if (keys.has('arrowright') || keys.has('d')) dx = 1;
+    if (dx || dy) {
+      movePlayer(dx, dy);
+      lastMoveAt = now;
+    }
+  }
+  drawGame(now);
+  if (gameState === 'playing') animationFrame = requestAnimationFrame(gameLoop);
+}
+
