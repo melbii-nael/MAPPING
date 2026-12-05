@@ -160,3 +160,31 @@ function updateHeadings() {
   renderLevelList();
 }
 
+function renderLevelList() {
+  ui.levelList.textContent = '';
+  levelData.forEach((level, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `level-choice${index === currentLevel ? ' active' : ''}`;
+    button.disabled = index > unlockedLevel;
+    button.setAttribute('aria-label', `${index > unlockedLevel ? 'Locked: ' : 'Select '}${level.name}`);
+    const number = document.createElement('span');
+    number.className = 'choice-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    const title = document.createElement('span');
+    title.className = 'choice-title';
+    title.textContent = level.name.replace('The ', '');
+    const state = document.createElement('span');
+    state.className = 'choice-state';
+    state.textContent = completedLevels.has(index) ? '✦' : index > unlockedLevel ? '⌑' : '›';
+    button.append(number, title, state);
+    button.addEventListener('click', () => {
+      if (index <= unlockedLevel) {
+        if (index === currentLevel && gameState === 'playing') return;
+        startLevel(index);
+      }
+    });
+    ui.levelList.append(button);
+  });
+}
+
