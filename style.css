@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --ink: #e9eee5;
+  --muted: #9aa89a;
+  --faint: #718174;
+  --line: rgba(209, 224, 201, .12);
+  --panel: #182b24;
+  --panel-light: #20362c;
+  --accent: #d3b86e;
+  --green: #91b38c;
+  --bg: #102019;
+  font-family: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(80, 120, 78, .15), transparent 55%),
+    var(--bg);
+}
+button { font: inherit; }
