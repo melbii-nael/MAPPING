@@ -238,3 +238,73 @@ function formatTime(seconds) {
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
 }
 
+function movePlayer(dx, dy) {
+  if (gameState !== 'playing') return;
+  const nextX = player.x + dx;
+  const nextY = player.y + dy;
+  if (nextX < 1 || nextY < 1 || nextX >= map.cols - 1 || nextY >= map.rows - 1) return;
+  const cell = map.cells[nextY][nextX];
+  if (cell.type === 'wall' || cell.type === 'rock' || cell.type === 'water') {
+    if (soundEnabled) playTone(150, .045, 'square', .018);
+    return;
+  }
+
+  player.x = nextX;
+  player.y = nextY;
+  revealAroundPlayer();
+  checkFragment();
+  checkHazard();
+  if (gameState !== 'playing') return;
+  if (cell.slick) {
+    const slideX = player.x + dx;
+    const slideY = player.y + dy;
+    if (slideX > 0 && slideY > 0 && slideX < map.cols - 1 && slideY < map.rows - 1) {
+      const landing = map.cells[slideY][slideX];
+      if (landing.type !== 'wall' && landing.type !== 'rock' && landing.type !== 'water') {
+        player.x = slideX;
+        player.y = slideY;
+        revealAroundPlayer();
+        checkFragment();
+        checkHazard();
+        showToast('Slippery path! You slid one extra step.');
+      }
+    }
+  }
+  updateHud();
+  if (discoveredCount >= totalWalkable && collected >= levelData[currentLevel].fragments) finishLevel();
+}
+
+function checkFragment() {
+  const fragment = map.fragments.find(item => !item.found && item.x === player.x && item.y === player.y);
+  if (!fragment) return;
+  collectFragment(fragment);
+}
+
+function collectFragment(fragment) {
+  fragment.found = true;
+  collected += 1;
+  score += 250;
+  showToast('Map fragment recovered  +250');
+  if (soundEnabled) playTone(660, .12, 'sine', .035);
+}
+
+function checkHazard() {
+  const hazard = map.obstacles.find(item => {
+    const position = getObstaclePosition(item, performance.now() / 1000);
+    return Math.round(position.x) === player.x && Math.round(position.y) === player.y;
+  });
+  if (!hazard || levelData[currentLevel].lives === 0) return;
+  lives -= 1;
+  player = { ...map.start };
+  revealAroundPlayer();
+  showToast(`A patrol caught you. ${lives} ${lives === 1 ? 'life' : 'lives'} left.`);
+  if (soundEnabled) playTone(105, .17, 'sawtooth', .035);
+  if (lives <= 0) showEndOverlay('out');
+}
+
+function getObstaclePosition(obstacle, seconds) {
+  const wave = Math.sin(seconds * levelData[currentLevel].speed + obstacle.phase) * obstacle.range;
+  return obstacle.axis === 'x'
+    ? { x: obstacle.x + wave, y: obstacle.y }
+    : { x: obstacle.x, y: obstacle.y + wave };
+}
